@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O'z O'ying | Lobby</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="page-lobby">
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <main class="lobby-shell">
+    <section class="hero-card glass-panel">
+      <p class="eyebrow">Real vaqtli viktorina</p>
+      <h1>O'z O'ying</h1>
+      <p class="hero-copy">
+        Minimalist, tezkor va televizion viktorina ritmida qurilgan multiplayer tajriba.
+        Host o'yinni boshqaradi, o'yinchilar esa birinchi bo'lib buzz qilish uchun bellashadi.
+      </p>
+
+      <div class="hero-stats">
+        <article>
+          <strong>WebSocket</strong>
+          <span>Instant sinxronizatsiya</span>
+        </article>
+        <article>
+          <strong>5x4</strong>
+          <span>To'liq Jeopardy taxtasi</span>
+        </article>
+        <article>
+          <strong>Live</strong>
+          <span>Ball, timer, chat va buzzer</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="lobby-card glass-panel">
+      <div class="tabs" role="tablist" aria-label="Lobby actions">
+        <button class="tab-button is-active" type="button" data-tab="create">O'yin yaratish</button>
+        <button class="tab-button" type="button" data-tab="join">O'yinga qo'shilish</button>
+      </div>
+
+      <div id="lobby-flash" class="inline-alert hidden" role="alert"></div>
+
+      <section class="tab-panel is-active" data-panel="create">
+        <form id="create-form" class="stack-form">
+          <label class="field">
+            <span>Host ismi</span>
+            <input id="host-username" name="username" type="text" maxlength="20" placeholder="Masalan, MasterHost" autocomplete="off" required>
+          </label>
+
+          <button class="primary-button wide-button" type="submit">
+            <span>Xona yaratish</span>
+            <small>Yangi 4 belgili kod generatsiya qilinadi</small>
+          </button>
+        </form>
+      </section>
+
+      <section class="tab-panel" data-panel="join">
+        <form id="join-form" class="stack-form">
+          <label class="field">
+            <span>Xona kodi</span>
+            <input id="join-room" name="room" type="text" maxlength="4" placeholder="AB7X" autocomplete="off" required>
+          </label>
+
+          <label class="field">
+            <span>Foydalanuvchi nomi</span>
+            <input id="join-username" name="username" type="text" maxlength="20" placeholder="Masalan, Aliya" autocomplete="off" required>
+          </label>
+
+          <label class="field">
+            <span>Rol</span>
+            <select id="join-role" name="role">
+              <option value="player">O'yinchi</option>
+              <option value="spectator">Tomoshabin</option>
+            </select>
+          </label>
+
+          <button class="primary-button wide-button" type="submit">
+            <span>Xonaga kirish</span>
+            <small>Player yoki spectator sifatida ulanasiz</small>
+          </button>
+        </form>
+      </section>
+    </section>
+
+    <aside class="rooms-card glass-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Aktiv xonalar</p>
+          <h2>Live Rooms</h2>
+        </div>
+        <button id="refresh-rooms" class="ghost-button" type="button">Yangilash</button>
+      </div>
+
+      <div id="room-list" class="room-list empty-state">
+        Hozircha aktiv xonalar ko'rinmayapti.
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="/static/app.js"></script>
+  <script type="module">
+    import {
+      clearSession,
+      consumeFlash,
+      fetchRooms,
+      formatConnectionRoom,
+      isValidRoomCode,
+      isValidUsername,
+      saveSession,
+      showInlineAlert,
+    } from "/static/app.js";
+
+    clearSession({ preserveFlash: true });
+
+    const flashEl = document.getElementById("lobby-flash");
+    const roomListEl = document.getElementById("room-list");
+    const refreshRoomsButton = document.getElementById("refresh-rooms");
+    const createForm = document.getElementById("create-form");
+    const joinForm = document.getElementById("join-form");
+    const hostUsernameInput = document.getElementById("host-username");
+    const joinRoomInput = document.getElementById("join-room");
+    const joinUsernameInput = document.getElementById("join-username");
+    const joinRoleInput = document.getElementById("join-role");
+
+    document.querySelectorAll("[data-tab]").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll("[data-tab]").forEach((tab) => tab.classList.toggle("is-active", tab === button));
+        document.querySelectorAll("[data-panel]").forEach((panel) => panel.classList.toggle("is-active", panel.dataset.panel === button.dataset.tab));
+      });
+    });
+
+    const flash = consumeFlash();
+    if (flash) {
+      showInlineAlert(flashEl, flash.message, flash.kind ?? "error");
+    }
+
+    async function renderRooms() {
+      roomListEl.classList.remove("empty-state");
+      roomListEl.innerHTML = '<div class="loading-chip">Xonalar yuklanmoqda...</div>';
+
+      try {
+        const rooms = await fetchRooms();
+        if (!rooms.length) {
+          roomListEl.classList.add("empty-state");
+          roomListEl.textContent = "Hozircha aktiv xonalar ko'rinmayapti.";
+          return;
+        }
+
+        roomListEl.innerHTML = rooms
+          .map(
+            (room) => `
+              <button class="room-card" type="button" data-room="${room.room_code}">
+                <strong>${room.room_code}</strong>
+                <span>${room.game_state === "active" ? "O'yin ketmoqda" : "Kutish rejimi"}</span>
+                <small>${room.players_connected} o'yinchi - ${room.spectators_connected} tomoshabin</small>
+              </button>
+            `,
+          )
+          .join("");
+
+        roomListEl.querySelectorAll("[data-room]").forEach((button) => {
+          button.addEventListener("click", () => {
+            joinRoomInput.value = button.dataset.room ?? "";
+            document.querySelector('[data-tab="join"]').click();
+            joinUsernameInput.focus();
+          });
+        });
+      } catch (error) {
+        roomListEl.classList.add("empty-state");
+        roomListEl.textContent = "Xonalarni yuklab bo'lmadi.";
+      }
+    }
+
+    refreshRoomsButton.addEventListener("click", renderRooms);
+
+    createForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const username = hostUsernameInput.value.trim();
+      if (!isValidUsername(username)) {
+        showInlineAlert(flashEl, "Host ismi 1-20 ta lotin harfi yoki raqamdan iborat bo'lsin.");
+        return;
+      }
+
+      showInlineAlert(flashEl, "Xona yaratilmoqda...", "info");
+
+      try {
+        const response = await fetch("/api/rooms", { method: "POST" });
+        if (!response.ok) {
+          throw new Error("Room create failed");
+        }
+
+        const payload = await response.json();
+        const room = formatConnectionRoom(payload.room_code);
+        saveSession({ room, username, role: "host" });
+        window.location.href = `/host?room=${encodeURIComponent(room)}&username=${encodeURIComponent(username)}`;
+      } catch (error) {
+        showInlineAlert(flashEl, "Xona yaratishda xatolik yuz berdi. Qayta urinib ko'ring.");
+      }
+    });
+
+    joinForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const room = formatConnectionRoom(joinRoomInput.value);
+      const username = joinUsernameInput.value.trim();
+      const role = joinRoleInput.value;
+
+      if (!isValidRoomCode(room)) {
+        showInlineAlert(flashEl, "Xona kodi aynan 4 ta harf yoki raqamdan iborat bo'lishi kerak.");
+        return;
+      }
+
+      if (!isValidUsername(username)) {
+        showInlineAlert(flashEl, "Foydalanuvchi nomi 1-20 ta lotin harfi yoki raqamdan iborat bo'lsin.");
+        return;
+      }
+
+      try {
+        const rooms = await fetchRooms();
+        if (!rooms.some((item) => item.room_code === room)) {
+          showInlineAlert(flashEl, "Bunday xona topilmadi. Kodni tekshirib qayta urinib ko'ring.");
+          return;
+        }
+      } catch (error) {
+        showInlineAlert(flashEl, "Xonani tekshirishning iloji bo'lmadi. Tarmoqni tekshirib ko'ring.");
+        return;
+      }
+
+      saveSession({ room, username, role });
+      const targetPage = "/play";
+      window.location.href = `${targetPage}?room=${encodeURIComponent(room)}&username=${encodeURIComponent(username)}&role=${encodeURIComponent(role)}`;
+    });
+
+    joinRoomInput.addEventListener("input", () => {
+      joinRoomInput.value = formatConnectionRoom(joinRoomInput.value);
+    });
+
+    renderRooms();
+  </script>
+</body>
+</html>

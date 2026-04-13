@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O'z O'ying | Player</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="page-game page-player">
+  <div class="ambient ambient-b"></div>
+  <div class="ambient ambient-d"></div>
+
+  <div id="toast-root" class="toast-root"></div>
+
+  <main class="game-shell player-layout">
+    <header class="topbar glass-panel">
+      <div>
+        <p class="eyebrow">Multiplayer mode</p>
+        <h1 id="player-title">O'yinchi paneli</h1>
+      </div>
+
+      <div class="topbar-meta">
+        <div class="info-badge">
+          <span class="label">Xona</span>
+          <strong id="player-room-code">----</strong>
+        </div>
+        <div class="info-badge">
+          <span class="label">Holat</span>
+          <strong id="player-connection">Ulanmoqda...</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="player-main">
+      <section class="player-board-section glass-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Savol taxtasi</p>
+            <h2>Live Board</h2>
+          </div>
+          <span id="player-game-state" class="meta-chip">Kutish rejimi</span>
+        </div>
+        <div id="player-board" class="board-grid board-grid-player"></div>
+      </section>
+
+      <section class="player-side">
+        <div class="glass-panel buzz-panel">
+          <div class="panel-heading compact">
+            <div>
+              <p class="eyebrow">Buzzer</p>
+              <h2 id="player-name-card">---</h2>
+            </div>
+            <span id="player-score-badge" class="score-chip">0</span>
+          </div>
+
+          <button id="buzz-button" class="buzz-button" type="button">
+            <span>BUZZ</span>
+            <small id="buzz-caption">Savol ochilganda faol bo'ladi</small>
+          </button>
+
+          <div class="buzz-meta">
+            <div class="winner-banner">
+              <span class="label">Joriy winner</span>
+              <strong id="player-buzz-winner">Kutilmoqda</strong>
+            </div>
+            <div id="player-timer-widget" class="timer-widget compact">
+              <svg viewBox="0 0 120 120" class="timer-svg" aria-hidden="true">
+                <circle class="timer-track" cx="60" cy="60" r="48"></circle>
+                <circle id="player-timer-progress" class="timer-progress" cx="60" cy="60" r="48"></circle>
+              </svg>
+              <div class="timer-content">
+                <span class="label">Timer</span>
+                <strong id="player-timer-value">30</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel ranking-panel">
+          <div class="panel-heading compact">
+            <div>
+              <p class="eyebrow">Reyting</p>
+              <h2>Scoreboard</h2>
+            </div>
+          </div>
+          <div id="player-scoreboard" class="scoreboard-list"></div>
+        </div>
+
+        <div class="glass-panel chat-section">
+          <div class="panel-heading compact">
+            <div>
+              <p class="eyebrow">Chat</p>
+              <h2>Room Feed</h2>
+            </div>
+          </div>
+
+          <div id="player-chat-list" class="chat-list"></div>
+          <form id="player-chat-form" class="chat-form">
+            <input id="player-chat-input" type="text" maxlength="180" placeholder="Xabar yozing..." autocomplete="off">
+            <button class="primary-button" type="submit">Yuborish</button>
+          </form>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="question-modal" class="modal-shell hidden" aria-hidden="true">
+    <div class="modal-panel glass-panel question-modal-panel">
+      <p class="eyebrow" id="modal-category">Savol</p>
+      <h2 id="modal-title">Kutilmoqda</h2>
+      <p id="modal-question" class="modal-question-text">Host savol ochganda shu yerda ko'rasiz.</p>
+      <p id="modal-answer" class="modal-answer-text hidden"></p>
+    </div>
+  </div>
+
+  <div id="player-finale" class="modal-shell hidden" aria-hidden="true">
+    <div class="modal-panel glass-panel finale-panel">
+      <p class="eyebrow">O'yin tugadi</p>
+      <h2>Final natijalar</h2>
+      <p id="player-final-winner" class="final-winner"></p>
+      <div id="player-final-score-list" class="final-score-list"></div>
+      <a class="primary-button inline-link-button" href="/">Lobbyga qaytish</a>
+    </div>
+  </div>
+
+  <script type="module" src="/static/player.js"></script>
+</body>
+</html>

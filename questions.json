@@ -1,0 +1,149 @@
+{
+  "categories": [
+    {
+      "name": "Fan",
+      "questions": [
+        {
+          "points": 100,
+          "question": "Yer atmosferasining taxminan 78 foizini qaysi gaz tashkil qiladi?",
+          "answer": "Azot",
+          "hint": null
+        },
+        {
+          "points": 200,
+          "question": "O'simliklar quyosh nuri yordamida oziqa hosil qiladigan jarayon nima deb ataladi?",
+          "answer": "Fotosintez",
+          "hint": "Bu jarayon xlorofill bilan bog'liq."
+        },
+        {
+          "points": 400,
+          "question": "Hujayrada ATP energiyasini ko'p ishlab chiqaradigan organoid nomi nima?",
+          "answer": "Mitoxondriya",
+          "hint": "Uni hujayraning elektrostansiyasi deb atashadi."
+        },
+        {
+          "points": 800,
+          "question": "Elektr tokiga qarshilik o'lchov birligi qaysi olim nomi bilan ataladi?",
+          "answer": "Om",
+          "hint": "Bu birlik belgisi yunon alifbosidagi omega harfiga o'xshaydi."
+        }
+      ]
+    },
+    {
+      "name": "Tarix",
+      "questions": [
+        {
+          "points": 100,
+          "question": "Amir Temur imperiyasining markaziy shahri qaysi edi?",
+          "answer": "Samarqand",
+          "hint": null
+        },
+        {
+          "points": 200,
+          "question": "AQSh mustaqillik deklaratsiyasi qaysi yilda qabul qilingan?",
+          "answer": "1776",
+          "hint": "XVIII asrning ikkinchi yarmi."
+        },
+        {
+          "points": 400,
+          "question": "Buyuk ipak yo'li Sharq va G'arbni bog'lagan tarixiy savdo yo'li sifatida tanilgan. Uning asosiy boshlanish hududi qayer edi?",
+          "answer": "Xitoy",
+          "hint": "Ipakning vatani sifatida mashhur."
+        },
+        {
+          "points": 800,
+          "question": "Movarounnahrda hukmronlik qilgan Temuriylar davrida mashhur astronomik rasadxona qaysi hukmdor tomonidan qurilgan?",
+          "answer": "Ulug'bek",
+          "hint": "U matematika va astronomiya bilan ham mashhur bo'lgan."
+        }
+      ]
+    },
+    {
+      "name": "Adabiyot",
+      "questions": [
+        {
+          "points": 100,
+          "question": "\"O'tkan kunlar\" romanining muallifi kim?",
+          "answer": "Abdulla Qodiriy",
+          "hint": null
+        },
+        {
+          "points": 200,
+          "question": "\"Hamlet\" tragediyasini yozgan ingliz dramaturgi kim?",
+          "answer": "Uilyam Shekspir",
+          "hint": "U Stratford-upon-Avon shahrida tug'ilgan."
+        },
+        {
+          "points": 400,
+          "question": "Alisher Navoiy \"Xamsa\" tarkibiga nechta doston kiritgan?",
+          "answer": "5",
+          "hint": "Asarning nomi ham shu son bilan bog'liq."
+        },
+        {
+          "points": 800,
+          "question": "\"Jinoyat va jazo\" romanida bosh qahramonning familiyasi nima?",
+          "answer": "Raskolnikov",
+          "hint": "U Peterburgda yashovchi talaba edi."
+        }
+      ]
+    },
+    {
+      "name": "Texnologiya",
+      "questions": [
+        {
+          "points": 100,
+          "question": "Internet sahifalarini ko'rish uchun ishlatiladigan dastur umumiy nomi nima?",
+          "answer": "Brauzer",
+          "hint": null
+        },
+        {
+          "points": 200,
+          "question": "Python dasturlash tilida funksiyani e'lon qilish uchun qaysi kalit so'z ishlatiladi?",
+          "answer": "def",
+          "hint": "U uch harfdan iborat."
+        },
+        {
+          "points": 400,
+          "question": "Kompyuterning tezkor xotirasi odatda qanday qisqartma bilan yuritiladi?",
+          "answer": "RAM",
+          "hint": "Random Access ... deb ochiladi."
+        },
+        {
+          "points": 800,
+          "question": "HTTP ustida shifrlangan ulanishni ta'minlaydigan protokol qisqartmasi nima?",
+          "answer": "HTTPS",
+          "hint": "U odatda sertifikat bilan ishlaydi."
+        }
+      ]
+    },
+    {
+      "name": "Sport",
+      "questions": [
+        {
+          "points": 100,
+          "question": "Futbol o'yinida bir jamoa maydonga nechta o'yinchi bilan tushadi?",
+          "answer": "11",
+          "hint": null
+        },
+        {
+          "points": 200,
+          "question": "Tennisda 40:40 hisobi qanday ataladi?",
+          "answer": "Deuce",
+          "hint": "Bu atama ingliz tilidan kirgan."
+        },
+        {
+          "points": 400,
+          "question": "Olimpiya o'yinlarining ramzidagi halqalar nechta qit'ani ifodalaydi?",
+          "answer": "5",
+          "hint": "Ramzdagi halqalar soni bilan bir xil."
+        },
+        {
+          "points": 800,
+          "question": "Shaxmatda raqib shohiga qochib qutulib bo'lmaydigan hujum holati nima deyiladi?",
+          "answer": "Mat",
+          "hint": "Bu holatda o'yin yakunlanadi."
+        }
+      ]
+    }
+  ]
+}

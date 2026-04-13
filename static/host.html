@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O'z O'ying | Host</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="page-game page-host">
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-c"></div>
+
+  <div id="toast-root" class="toast-root"></div>
+
+  <main class="game-shell host-layout">
+    <aside class="sidebar glass-panel">
+      <section class="panel-section">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Host panel</p>
+            <h1>Olib boruvchi</h1>
+          </div>
+          <span id="host-connection" class="connection-pill">Ulanmoqda...</span>
+        </div>
+
+        <div class="room-banner">
+          <div>
+            <span class="label">Xona kodi</span>
+            <strong id="room-code">----</strong>
+          </div>
+          <button id="copy-room" class="ghost-button" type="button">Nusxalash</button>
+        </div>
+
+        <div class="host-actions">
+          <button id="start-game" class="primary-button" type="button">O'yinni boshlash</button>
+          <button id="end-game" class="danger-button" type="button">O'yinni tugatish</button>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <div class="panel-heading compact">
+          <div>
+            <p class="eyebrow">Ishtirokchilar</p>
+            <h2>Scoreboard</h2>
+          </div>
+          <span id="player-count" class="meta-chip">0</span>
+        </div>
+        <div id="host-player-list" class="player-list"></div>
+      </section>
+    </aside>
+
+    <section class="board-panel glass-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Savol taxtasi</p>
+          <h2>Board Control</h2>
+        </div>
+        <span id="host-game-state" class="meta-chip">Kutish rejimi</span>
+      </div>
+
+      <div id="host-board" class="board-grid board-grid-host"></div>
+    </section>
+
+    <aside class="question-panel glass-panel">
+      <section class="panel-section">
+        <div class="panel-heading compact">
+          <div>
+            <p class="eyebrow">Faol savol</p>
+            <h2>Live Control</h2>
+          </div>
+        </div>
+
+        <div id="timer-widget" class="timer-widget">
+          <svg viewBox="0 0 120 120" class="timer-svg" aria-hidden="true">
+            <circle class="timer-track" cx="60" cy="60" r="48"></circle>
+            <circle id="timer-progress" class="timer-progress" cx="60" cy="60" r="48"></circle>
+          </svg>
+          <div class="timer-content">
+            <span class="label">Timer</span>
+            <strong id="timer-value">30</strong>
+          </div>
+        </div>
+
+        <div id="question-status" class="question-status">
+          Savol tanlanmagan.
+        </div>
+
+        <div class="winner-banner">
+          <span class="label">Buzz g'olibi</span>
+          <strong id="buzz-winner">Kutilmoqda</strong>
+        </div>
+
+        <div id="question-controls" class="control-group hidden">
+          <button id="judge-correct" class="success-button" type="button">To'g'ri</button>
+          <button id="judge-wrong" class="danger-button" type="button">Noto'g'ri</button>
+          <button id="skip-question" class="ghost-button" type="button">Savolni o'tkazish</button>
+        </div>
+      </section>
+
+      <section class="panel-section chat-section">
+        <div class="panel-heading compact">
+          <div>
+            <p class="eyebrow">Chat</p>
+            <h2>Live Feed</h2>
+          </div>
+        </div>
+
+        <div id="chat-list" class="chat-list"></div>
+        <form id="chat-form" class="chat-form">
+          <input id="chat-input" type="text" maxlength="180" placeholder="E'lon yoki izoh yuboring..." autocomplete="off">
+          <button class="primary-button" type="submit">Yuborish</button>
+        </form>
+      </section>
+    </aside>
+  </main>
+
+  <div id="host-finale" class="modal-shell hidden" aria-hidden="true">
+    <div class="modal-panel glass-panel finale-panel">
+      <p class="eyebrow">O'yin tugadi</p>
+      <h2>Final natijalar</h2>
+      <p id="final-winner" class="final-winner"></p>
+      <div id="final-score-list" class="final-score-list"></div>
+      <a class="primary-button inline-link-button" href="/">Yangi o'yin boshlash</a>
+    </div>
+  </div>
+
+  <script type="module" src="/static/host.js"></script>
+</body>
+</html>
